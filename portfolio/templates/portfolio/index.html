@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ profile.full_name|default:"Portofolio" }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    section { padding: 80px 0; }
+    .hero { background: linear-gradient(135deg, #0d6efd, #6610f2); color: #fff; min-height: 100vh; display: flex; align-items: center; }
+    .hero img { width: 220px; height: 220px; object-fit: cover; border: 5px solid #fff; }
+    .section-title { font-weight: 700; margin-bottom: 40px; text-align: center; }
+    .project-img { height: 200px; object-fit: cover; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">{{ profile.full_name|default:"Portofolio" }}</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero text-center">
+  <div class="container">
+    {% if profile.photo %}
+      <img src="{{ profile.photo.url }}" class="rounded-circle mb-4" alt="Foto profil">
+    {% endif %}
+    <h1 class="display-4 fw-bold">{{ profile.full_name }}</h1>
+    <h4 class="mb-3">{{ profile.title }}</h4>
+    <p class="lead mx-auto" style="max-width:600px">{{ profile.intro }}</p>
+    <a href="#contact" class="btn btn-light btn-lg mt-3">Contact Me</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="row">
+      <div class="col-md-7">
+        {{ profile.biography|linebreaks }}
+      </div>
+      <div class="col-md-5">
+        <ul class="list-group">
+          {% if profile.birth_date %}<li class="list-group-item"><strong>Tanggal lahir:</strong> {{ profile.birth_date }}</li>{% endif %}
+          <li class="list-group-item"><strong>Alamat:</strong> {{ profile.address }}</li>
+          <li class="list-group-item"><strong>Email:</strong> {{ profile.email }}</li>
+          <li class="list-group-item"><strong>Telepon:</strong> {{ profile.phone }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Education</h2>
+    <div class="row g-4">
+      {% for e in educations %}
+      <div class="col-md-6">
+        <div class="card shadow-sm h-100"><div class="card-body">
+          <h5 class="card-title">{{ e.institution }}</h5>
+          <p class="mb-1">{{ e.level }}</p>
+          <small class="text-muted">{{ e.start_year }} - {{ e.end_year|default:"Sekarang" }}</small>
+        </div></div>
+      </div>
+      {% empty %}
+      <p class="text-center">Belum ada data pendidikan.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="row">
+      {% for s in skills %}
+      <div class="col-md-6 mb-4">
+        <div class="d-flex justify-content-between"><span>{{ s.name }}</span><span>{{ s.level }}%</span></div>
+        <div class="progress"><div class="progress-bar" data-width="{{ s.level }}" style="width:0%"></div></div>
+      </div>
+      {% empty %}
+      <p class="text-center">Belum ada data skill.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="row g-4">
+      {% for p in projects %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          {% if p.image %}<img src="{{ p.image.url }}" class="card-img-top project-img" alt="{{ p.name }}">{% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text">{{ p.description }}</p>
+            <p class="small text-muted">Teknologi: {{ p.technologies }}</p>
+            {% if p.link %}<a href="{{ p.link }}" target="_blank" class="btn btn-primary btn-sm">Lihat Proyek</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">Belum ada proyek.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    {% for x in experiences %}
+    <div class="card mb-3 shadow-sm"><div class="card-body">
+      <h5>{{ x.position }} - {{ x.company }}</h5>
+      <small class="text-muted">{{ x.start_date }} - {{ x.end_date|default:"Sekarang" }}</small>
+      <p class="mt-2 mb-0">{{ x.description }}</p>
+    </div></div>
+    {% empty %}
+    <p class="text-center">Belum ada pengalaman kerja.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-light">
+  <div class="container" style="max-width:700px">
+    <h2 class="section-title">Contact</h2>
+    {% if messages %}
+      {% for m in messages %}<div class="alert alert-success">{{ m }}</div>{% endfor %}
+    {% endif %}
+    <form method="post" action="/#contact">
+      {% csrf_token %}
+      <div class="mb-3">{{ form.name }}</div>
+      <div class="mb-3">{{ form.email }}</div>
+      <div class="mb-3">{{ form.subject }}</div>
+      <div class="mb-3">{{ form.message }}</div>
+      <button type="submit" class="btn btn-primary w-100">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-dark text-white text-center py-3">
+  &copy; {{ profile.full_name }}
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // JavaScript: animasi progress bar skill
+  window.addEventListener('load', function () {
+    document.querySelectorAll('.progress-bar').forEach(function (bar) {
+      bar.style.transition = 'width 1.2s';
+      bar.style.width = bar.dataset.width + '%';
+    });
+  });
+</script>
+</body>
+</html>
